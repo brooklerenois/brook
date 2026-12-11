@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Pars à la rencontre de l’équipage du Chapeau de paille et découvre les personnages de One Piece.">
+  <title>One Piece — L’équipage du Chapeau de paille</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101b2b;
+      --ink-light: #19283c;
+      --paper: #f5f0e5;
+      --muted: #aeb8c7;
+      --red: #ef5b4c;
+      --gold: #f4c767;
+      --line: rgb(255 255 255 / 12%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .88rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgb(244 199 103 / 55%);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .nav-links { display: flex; gap: 30px; color: #d3dae2; font-size: .9rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 610px;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 52%, rgb(239 91 76 / 20%), transparent 32%),
+        radial-gradient(ellipse at 72% 87%, rgb(244 199 103 / 12%), transparent 35%),
+        linear-gradient(115deg, #101b2b 28%, #152943 75%, #172338);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -7%;
+      bottom: -180px;
+      width: 710px;
+      height: 390px;
+      border: 1px solid rgb(244 199 103 / 14%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgb(244 199 103 / 3%), 0 0 0 72px rgb(244 199 103 / 3%);
+      content: "";
+      transform: rotate(-12deg);
+    }
+
+    .hero-content { position: relative; z-index: 1; padding-top: 85px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { width: 28px; height: 1px; background: var(--gold); content: ""; }
+
+    h1 {
+      max-width: 720px;
+      margin: 22px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    h1 span { color: var(--gold); font-style: italic; }
+
+    .hero-copy { max-width: 520px; margin: 0; color: #c3ceda; font-size: 1.05rem; }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 31px;
+      padding: 13px 18px;
+      border: 1px solid rgb(244 199 103 / 50%);
+      border-radius: 4px;
+      color: var(--gold);
+      font-size: .87rem;
+      font-weight: 750;
+      transition: background .2s, color .2s;
+    }
+
+    .hero-link:hover { background: var(--gold); color: var(--ink); }
+
+    .hero-stamp {
+      position: absolute;
+      right: 12%;
+      bottom: 80px;
+      display: grid;
+      width: 190px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgb(244 199 103 / 30%);
+      border-radius: 50%;
+      color: rgb(244 199 103 / 85%);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 5rem;
+      transform: rotate(-13deg);
+    }
+
+    .hero-stamp::before {
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgb(244 199 103 / 35%);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .crew-section { padding-block: 94px 110px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin: 9px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 3.45rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .section-heading p { max-width: 400px; margin: 0; color: var(--muted); font-size: .93rem; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      color: #c6cfda;
+      cursor: pointer;
+      font-size: .79rem;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+
+    .filter:hover, .filter[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+
+    .search {
+      width: min(240px, 100%);
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      outline: none;
+      background: #142237;
+      color: var(--paper);
+      font-size: .82rem;
+    }
+
+    .search:focus { border-color: var(--gold); }
+    .search::placeholder { color: #8593a6; }
+
+    .crew-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      position: relative;
+      min-height: 270px;
+      overflow: hidden;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: linear-gradient(145deg, #1a2a3e, #142033 75%);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgb(244 199 103 / 50%); }
+
+    .card::after {
+      position: absolute;
+      right: -30px;
+      bottom: -65px;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgb(255 255 255 / 7%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 19px rgb(255 255 255 / 2%), 0 0 0 40px rgb(255 255 255 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .avatar {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 22px rgb(0 0 0 / 18%);
+    }
+
+    .card-number { color: #718198; font-size: .74rem; letter-spacing: .12em; }
+    .role { display: block; margin-top: 24px; color: var(--gold); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .card h3 { margin: 3px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 1.42rem; font-weight: 500; }
+    .card p { margin: 0; color: #aeb9c7; font-size: .8rem; line-height: 1.55; }
+
+    .empty-state { grid-column: 1 / -1; padding: 30px; color: var(--muted); text-align: center; }
+
+    .quote {
+      padding: 58px 24px;
+      border-block: 1px solid var(--line);
+      background: #132137;
+      text-align: center;
+    }
+
+    .quote p {
+      max-width: 750px;
+      margin: 0 auto 13px;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3.4vw, 2.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .quote span { color: var(--gold); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    footer { padding-block: 25px; color: #8997aa; font-size: .75rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+
+    @media (max-width: 950px) {
+      .crew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-stamp { right: 7%; width: 145px; font-size: 4rem; }
+    }
+
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .topbar { padding-block: 17px; }
+      .nav-links { gap: 15px; font-size: .8rem; }
+      .hero { min-height: 620px; }
+      .hero-content { padding-top: 80px; }
+      .hero-stamp { right: 8%; bottom: 28px; width: 105px; font-size: 3rem; opacity: .7; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .toolbar { align-items: stretch; flex-direction: column-reverse; }
+      .search { width: 100%; }
+      .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { min-height: 260px; padding: 15px; }
+      .card h3 { font-size: 1.22rem; }
+      .card p { font-size: .77rem; }
+      .footer-inner { flex-direction: column; gap: 4px; }
+    }
+
+    @media (max-width: 390px) {
+      .crew-grid { grid-template-columns: 1fr; }
+      .card { min-height: 220px; }
+      .nav-links { gap: 10px; }
+      .brand { gap: 7px; font-size: .72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="accueil">
+    <nav class="topbar wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="One Piece, accueil">
+        <span class="brand-mark" aria-hidden="true">☠</span>
+        <span>Le grand voyage</span>
+      </a>
+      <div class="nav-links">
+        <a href="#equipage">L’équipage</a>
+        <a href="#aventure">L’aventure</a>
+      </div>
+    </nav>
+    <div class="hero-content wrap">
+      <span class="eyebrow">Cap sur Grand Line</span>
+      <h1>Un équipage.<br>Un rêve <span>infini.</span></h1>
+      <p class="hero-copy">Ils viennent d’horizons différents, mais voguent ensemble vers la liberté. Fais connaissance avec l’équipage du Chapeau de paille.</p>
+      <a class="hero-link" href="#equipage">Rencontrer l’équipage <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-stamp" aria-hidden="true">☠</div>
+  </header>
+
+  <main>
+    <section class="crew-section wrap" id="equipage">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Les compagnons de route</span>
+          <h2>La bande au chapeau de paille</h2>
+        </div>
+        <p>Un capitaine au grand cœur, des talents uniques et un même goût pour l’aventure. Explore les membres de l’équipage.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrer les personnages">
+          <button class="filter" type="button" data-filter="Tous" aria-pressed="true">Tous</button>
+          <button class="filter" type="button" data-filter="Combattant" aria-pressed="false">Combattants</button>
+          <button class="filter" type="button" data-filter="Navigation" aria-pressed="false">Navigation</button>
+          <button class="filter" type="button" data-filter="Équipage" aria-pressed="false">Équipage</button>
+        </div>
+        <label>
+          <span hidden>Rechercher un personnage</span>
+          <input class="search" id="search" type="search" placeholder="Rechercher un personnage…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="crew-grid" id="crew-grid" aria-live="polite">
+        <article class="card" data-name="luffy monkey d luffy" data-category="Combattant" style="--accent:#d95345">
+          <div class="card-top"><span class="avatar" aria-hidden="true">L</span><span class="card-number">01 / CAPITAINE</span></div>
+          <span class="role">Capitaine</span>
+          <h3>Monkey D. Luffy</h3>
+          <p>Insouciant et intrépide, il rêve de devenir le Roi des Pirates. Sa loyauté envers ses amis ne connaît aucune limite.</p>
+        </article>
+        <article class="card" data-name="zoro roronoa zoro" data-category="Combattant" style="--accent:#518769">
+          <div class="card-top"><span class="avatar" aria-hidden="true">Z</span><span class="card-number">02 / COMBATTANT</span></div>
+          <span class="role">Combattant</span>
+          <h3>Roronoa Zoro</h3>
+          <p>Épéiste déterminé au style singulier, il suit Luffy et poursuit son rêve de devenir le meilleur sabreur du monde.</p>
+        </article>
+        <article class="card" data-name="nami" data-category="Navigation" style="--accent:#de9951">
+          <div class="card-top"><span class="avatar" aria-hidden="true">N</span><span class="card-number">03 / NAVIGATRICE</span></div>
+          <span class="role">Navigatrice</span>
+          <h3>Nami</h3>
+          <p>Fine observatrice et brillante navigatrice, elle sait lire les mers imprévisibles. Elle rêve de cartographier le monde.</p>
+        </article>
+        <article class="card" data-name="usopp usopp" data-category="Équipage" style="--accent:#96754e">
+          <div class="card-top"><span class="avatar" aria-hidden="true">U</span><span class="card-number">04 / TIREUR</span></div>
+          <span class="role">Tireur d’élite</span>
+          <h3>Usopp</h3>
+          <p>Inventeur plein de ressources et conteur hors pair, il apprend à dépasser ses peurs pour devenir un brave guerrier des mers.</p>
+        </article>
+        <article class="card" data-name="sanji" data-category="Équipage" style="--accent:#d47d47">
+          <div class="card-top"><span class="avatar" aria-hidden="true">S</span><span class="card-number">05 / CUISINIER</span></div>
+          <span class="role">Cuisinier</span>
+          <h3>Sanji</h3>
+          <p>Chef talentueux et combattant élégant, il nourrit ses compagnons et cherche la légendaire mer All Blue.</p>
+        </article>
+        <article class="card" data-name="chopper tony tony chopper" data-category="Équipage" style="--accent:#ba796f">
+          <div class="card-top"><span class="avatar" aria-hidden="true">C</span><span class="card-number">06 / MÉDECIN</span></div>
+          <span class="role">Médecin</span>
+          <h3>Tony-Tony Chopper</h3>
+          <p>Ce renne médecin au grand cœur étudie sans relâche pour pouvoir soigner toutes les maladies.</p>
+        </article>
+        <article class="card" data-name="robin nico robin" data-category="Équipage" style="--accent:#9a6b93">
+          <div class="card-top"><span class="avatar" aria-hidden="true">R</span><span class="card-number">07 / ARCHÉOLOGUE</span></div>
+          <span class="role">Archéologue</span>
+          <h3>Nico Robin</h3>
+          <p>Calme et érudite, elle déchiffre les traces d’un passé oublié et veut découvrir la véritable histoire du monde.</p>
+        </article>
+        <article class="card" data-name="franky cutty flam" data-category="Équipage" style="--accent:#428ca2">
+          <div class="card-top"><span class="avatar" aria-hidden="true">F</span><span class="card-number">08 / CHARPENTIER</span></div>
+          <span class="role">Charpentier</span>
+          <h3>Franky</h3>
+          <p>Cyborg exubérant et constructeur du navire, il veut voir son bateau accomplir le tour du monde.</p>
+        </article>
+        <article class="card" data-name="brook" data-category="Équipage" style="--accent:#78819e">
+          <div class="card-top"><span class="avatar" aria-hidden="true">B</span><span class="card-number">09 / MUSICIEN</span></div>
+          <span class="role">Musicien</span>
+          <h3>Brook</h3>
+          <p>Squelette musicien à l’humour décalé, il partage ses mélodies et garde une promesse précieuse en mémoire.</p>
+        </article>
+        <article class="card" data-name="jinbe jinbei" data-category="Combattant" style="--accent:#5687a3">
+          <div class="card-top"><span class="avatar" aria-hidden="true">J</span><span class="card-number">10 / TIMONIER</span></div>
+          <span class="role">Timonier</span>
+          <h3>Jinbe</h3>
+          <p>Homme-poisson sage et maître du karaté des hommes-poissons, il apporte à l’équipage son expérience et son calme.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote" id="aventure">
+      <p>« Je vais devenir le Roi des Pirates ! »</p>
+      <span>Monkey D. Luffy · Le début d’une grande aventure</span>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <span>Un petit guide de l’équipage du Chapeau de paille.</span>
+      <span>One Piece est une œuvre d’Eiichiro Oda.</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const searchInput = document.querySelector("#search");
+    const cards = [...document.querySelectorAll(".card")];
+    const grid = document.querySelector("#crew-grid");
+    let activeFilter = "Tous";
+
+    function updateCards() {
+      const query = searchInput.value.trim().toLocaleLowerCase("fr");
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesFilter = activeFilter === "Tous" || card.dataset.category === activeFilter;
+        const matchesSearch = card.dataset.name.toLocaleLowerCase("fr").includes(query)
+          || card.textContent.toLocaleLowerCase("fr").includes(query);
+        const visible = matchesFilter && matchesSearch;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      let emptyState = grid.querySelector(".empty-state");
+      if (visibleCount === 0 && !emptyState) {
+        emptyState = document.createElement("p");
+        emptyState.className = "empty-state";
+        emptyState.textContent = "Aucun personnage ne correspond à ta recherche.";
+        grid.append(emptyState);
+      } else if (visibleCount > 0 && emptyState) {
+        emptyState.remove();
+      }
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        updateCards();
+      });
+    });
+
+    searchInput.addEventListener("input", updateCards);
+  </script>
+</body>
+</html>
